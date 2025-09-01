@@ -55,7 +55,7 @@ test('receive attack', () => {
   ]);
 });
 
-test.only('ship sunk', () => {
+test('ship sunk', () => {
   const board = new Gameboard();
   board.placeShip(0, 0, 2);
   board.receiveAttack(0, 0);

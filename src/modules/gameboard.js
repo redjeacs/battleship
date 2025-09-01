@@ -7,6 +7,7 @@ export default class Gameboard {
     this.ships = [];
     this.horizontal = true;
     this.shipsSunk = 0;
+    this.gameover = false;
   }
 
   rotateShip() {
@@ -17,15 +18,6 @@ export default class Gameboard {
     for (let i = 0; i < 10; i++) {
       this.gameboard.push([]);
       for (let j = 0; j < 10; j++) this.gameboard[i].push(0);
-    }
-  }
-
-  receiveAttack(x, y) {
-    if (this.gameboard[x][y] == 0) {
-      this.gameboard[x][y] = 1;
-      this.isShipHit(x, y);
-    } else {
-      return null;
     }
   }
 
@@ -40,11 +32,20 @@ export default class Gameboard {
     this.ships.push(shipLocation);
   }
 
+  receiveAttack(x, y) {
+    if (this.gameboard[x][y] == 0) {
+      this.gameboard[x][y] = 1;
+      this.isShipHit(x, y);
+      if (this.shipsSunk == this.ships.length) this.gameOver = true;
+    } else {
+      return null;
+    }
+  }
+
   isShipHit(x, y) {
     for (let i in this.ships) {
       const ship = this.ships[i];
-      console.log(ship);
-      if (this.contains([0, 0], ship)) {
+      if (this.contains([x, y], ship)) {
         ship[0].hit();
         if (ship[0].isSunk()) this.shipsSunk++;
         break;
