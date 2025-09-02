@@ -1,8 +1,56 @@
-:root {
+*,
+*::after,
+*::before {
   box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+@font-face {
+  font-family: 'massive_basslineregular';
+  src:
+    url('./assets/fonts/massivebassline-o26p-webfont.woff2') format('woff2'),
+    url('./assets/fonts/massivebassline-o26p-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
 }
 
 body {
-  margin: 0;
-  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url(./assets/ai-generated-boat-picture.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+header {
+  width: 100vw;
+  display: flex;
+  font-family: massive_basslineregular;
+  font-size: 50px;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+main {
+  display: flex;
+  justify-self: center;
+  align-self: center;
+  width: clamp(310px, 90%, 100%);
+  height: 80%;
+  background-color: rgb(245, 245, 245, 0.4);
+}
+
+footer {
+  display: flex;
+  position: absolute;
+  width: 100vw;
+  font-size: 20px;
+  background-color: rgba(100, 100, 100, 0.5);
+  bottom: 0;
+  left: 0;
+  padding: 20px;
+  justify-content: center;
 }
