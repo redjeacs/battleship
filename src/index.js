@@ -1,3 +1,4 @@
 import './styles.css';
+import UI from './modules/classes/ui';
 
-console.log('hello');
+document.addEventListener('DOMContentLoaded', UI);
