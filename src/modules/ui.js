@@ -10,14 +10,19 @@ const UI = () => {
   main.appendChild(opponentBoard);
 
   const boards = document.querySelectorAll('.battleship-board');
-  boards.forEach((board) => {
-    for (let i = 0; i < 100; i++) {
-      const boardItem = document.createElement('div');
-      boardItem.classList.add('board-item', `${i + 1}`);
-      boardItem.textContent = 'test';
-      board.appendChild(boardItem);
-    }
-  });
+  function createBoard() {
+    boards.forEach((board) => {
+      for (let i = 0; i < 10; i++) {
+        for (let j = 0; j < 10; j++) {
+          const boardItem = document.createElement('div');
+          boardItem.classList.add('board-item');
+          boardItem.dataset.row = i;
+          boardItem.dataset.column = j;
+          board.appendChild(boardItem);
+        }
+      }
+    });
+  }
 };
 
 export default UI;

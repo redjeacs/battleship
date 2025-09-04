@@ -26,7 +26,15 @@ test('rotate ship', () => {
 test('place ships', () => {
   const board = new Gameboard();
   board.placeShip(0, 0, 2);
-  expect(board.ships).toStrictEqual([[new Ship(2), [0, 0], [1, 0]]]);
+  expect(board.ships).toStrictEqual([
+    {
+      coords: [
+        [0, 0],
+        [1, 0],
+      ],
+      ship: new Ship(2),
+    },
+  ]);
 });
 
 test('place ships vertically', () => {
@@ -34,7 +42,16 @@ test('place ships vertically', () => {
   board.rotateShip();
   board.placeShip(0, 0, 5);
   expect(board.ships).toStrictEqual([
-    [new Ship(5), [0, 0], [0, 1], [0, 2], [0, 3], [0, 4]],
+    {
+      coords: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [0, 3],
+        [0, 4],
+      ],
+      ship: new Ship(5),
+    },
   ]);
 });
 

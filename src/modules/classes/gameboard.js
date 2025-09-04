@@ -23,13 +23,35 @@ export default class Gameboard {
 
   placeShip(x, y, length) {
     const newShip = new Ship(length);
-    const shipLocation = [newShip];
+    const shipLocation = { coords: [], ship: newShip };
     if (this.horizontal) {
-      for (let i = x; i < x + length; i++) shipLocation.push([i, y]);
+      if (x + length >= 10) {
+        throw new Error('Part of the ship is outside of the board!');
+      }
+      for (let i = x; i < x + length; i++) {
+        if (this.validPlacement(i, y)) shipLocation.coords.push([i, y]);
+        else throw new Error('Space occupied!');
+      }
     } else {
-      for (let i = y; i < y + length; i++) shipLocation.push([x, i]);
+      for (let i = y; i < y + length; i++) {
+        if (this.validPlacement(x, i)) shipLocation.coords.push([x, i]);
+        else throw new Error('Space occupied!');
+      }
     }
+
     this.ships.push(shipLocation);
+  }
+
+  validPlacement(x, y) {
+    for (let i in this.ships) {
+      const ship = this.ships[i];
+      if (this.contains([x, y], ship.coords)) {
+        return false;
+      } else {
+        return true;
+      }
+    }
+    return true;
   }
 
   receiveAttack(x, y) {
@@ -45,9 +67,9 @@ export default class Gameboard {
   isShipHit(x, y) {
     for (let i in this.ships) {
       const ship = this.ships[i];
-      if (this.contains([x, y], ship)) {
-        ship[0].hit();
-        if (ship[0].isSunk()) this.shipsSunk++;
+      if (this.contains([x, y], ship.coords)) {
+        ship.ship.hit();
+        if (ship.ship.isSunk()) this.shipsSunk++;
         break;
       }
     }
