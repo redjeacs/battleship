@@ -34,6 +34,7 @@ export default class Gameboard {
       const row = Math.floor(Math.random() * 10);
       const column = Math.floor(Math.random() * 10);
       const rotate = Math.floor(Math.random() * 2) === 1 ? true : false;
+      if (rotate) this.rotateShip();
       this.placeShip(row, column, ships[this.ships.length]);
     }
   }
@@ -50,12 +51,12 @@ export default class Gameboard {
         else return;
       }
     } else {
+      if (y + length >= 10) return;
       for (let i = y; i < y + length; i++) {
         if (this.validPlacement(x, i)) shipLocation.coords.push([x, i]);
         else return;
       }
     }
-
     this.ships.push(shipLocation);
   }
 
