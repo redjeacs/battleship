@@ -21,21 +21,38 @@ export default class Gameboard {
     }
   }
 
+  randomShip() {
+    const ships = [];
+    const carrier = 5;
+    const battleship = 4;
+    const destroyer = 3;
+    const submarine = 3;
+    const patrol = 2;
+    ships.push(carrier, battleship, destroyer, submarine, patrol);
+
+    while (this.ships.length < 5) {
+      const row = Math.floor(Math.random() * 10);
+      const column = Math.floor(Math.random() * 10);
+      const rotate = Math.floor(Math.random() * 2) === 1 ? true : false;
+      this.placeShip(row, column, ships[this.ships.length]);
+    }
+  }
+
   placeShip(x, y, length) {
     const newShip = new Ship(length);
     const shipLocation = { coords: [], ship: newShip };
     if (this.horizontal) {
       if (x + length >= 10) {
-        throw new Error('Part of the ship is outside of the board!');
+        return;
       }
       for (let i = x; i < x + length; i++) {
         if (this.validPlacement(i, y)) shipLocation.coords.push([i, y]);
-        else throw new Error('Space occupied!');
+        else return;
       }
     } else {
       for (let i = y; i < y + length; i++) {
         if (this.validPlacement(x, i)) shipLocation.coords.push([x, i]);
-        else throw new Error('Space occupied!');
+        else return;
       }
     }
 

@@ -23,6 +23,7 @@ const UI = () => {
       }
     });
   }
+  createBoard();
 };
 
 export default UI;
