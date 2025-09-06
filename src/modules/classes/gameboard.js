@@ -63,10 +63,18 @@ export default class Gameboard {
   validPlacement(x, y) {
     for (let i in this.ships) {
       const ship = this.ships[i];
-      if (this.contains([x, y], ship.coords)) {
+      if (
+        this.contains([x, y], ship.coords) ||
+        this.contains([x + 1, y], ship.coords) ||
+        this.contains([x - 1, y], ship.coords) ||
+        this.contains([x, y + 1], ship.coords) ||
+        this.contains([x, y - 1], ship.coords) ||
+        this.contains([x + 1, y + 1], ship.coords) ||
+        this.contains([x + 1, y - 1], ship.coords) ||
+        this.contains([x - 1, y + 1], ship.coords) ||
+        this.contains([x - 1, y - 1], ship.coords)
+      ) {
         return false;
-      } else {
-        return true;
       }
     }
     return true;
