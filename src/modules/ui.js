@@ -1,17 +1,26 @@
-const UI = () => {
-  const main = document.querySelector('main');
-  const playerBoard = document.createElement('div');
-  playerBoard.id = 'player-board';
-  playerBoard.classList.add('battleship-board');
-  const opponentBoard = document.createElement('div');
-  opponentBoard.id = 'opponent-board';
-  opponentBoard.classList.add('battleship-board');
-  main.appendChild(playerBoard);
-  main.appendChild(opponentBoard);
+import GameController from './game-controller';
+import { player, computer } from './game-controller';
 
-  const boards = document.querySelectorAll('.battleship-board');
+const UI = () => {
+  function initiateUI() {
+    createBoard();
+    GameController();
+    displayComputerBoard();
+    displayPlayerBoard();
+  }
+
+  const main = document.querySelector('main');
+
+  function createDraggableShips() {
+    const shipsContainer = document.createElement('div');
+    shipsContainer.classList.add('ships-container');
+    main.appendChild(shipsContainer);
+  }
+
   function createBoard() {
+    const boards = document.querySelectorAll('.battleship-board');
     boards.forEach((board) => {
+      board.textContent = '';
       for (let i = 0; i < 10; i++) {
         for (let j = 0; j < 10; j++) {
           const boardItem = document.createElement('div');
@@ -23,7 +32,37 @@ const UI = () => {
       }
     });
   }
-  createBoard();
+
+  initiateUI();
 };
 
+function displayComputerBoard() {
+  const computerBoard = document.querySelector('#opponent-board');
+  for (let i in computer.game.ships) {
+    const ship = computer.game.ships[i];
+    for (let c in ship.coords) {
+      const coords = ship.coords[c];
+      const cell = computerBoard.querySelector(
+        `[data-column='${coords[0]}'][data-row='${coords[1]}']`,
+      );
+      cell.style.backgroundColor = 'red';
+    }
+  }
+}
+
+function displayPlayerBoard() {
+  const playerBoard = document.querySelector('#player-board');
+  for (let i in player.game.ships) {
+    const ship = player.game.ships[i];
+    for (let c in ship.coords) {
+      const coords = ship.coords[c];
+      const cell = playerBoard.querySelector(
+        `[data-column='${coords[0]}'][data-row='${coords[1]}']`,
+      );
+      cell.style.backgroundColor = 'red';
+    }
+  }
+}
+
+export { displayComputerBoard, displayPlayerBoard };
 export default UI;

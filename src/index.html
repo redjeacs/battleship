@@ -7,7 +7,24 @@
   </head>
   <body>
     <header>Battleship</header>
-    <main></main>
+    <main>
+      <div class="ships-container">
+        <div class="carrier" draggable="true"></div>
+        <div class="battleship" draggable="true"></div>
+        <div class="destroyer" draggable="true"></div>
+        <div class="submarine" draggable="true"></div>
+        <div class="patrol" draggable="true"></div>
+      </div>
+      <div class="board-container">
+        <div id="player-board" class="battleship-board"></div>
+        <div id="opponent-board" class="battleship-board"></div>
+      </div>
+      <div class="message"></div>
+      <div class="btns-container">
+        <button class="start-btn">Start</button>
+        <button class="rotate-btn">Rotate</button>
+      </div>
+    </main>
     <footer><div>Copyright &copy; 2025 Redjeacs</div></footer>
   </body>
 </html>
