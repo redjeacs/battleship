@@ -45,7 +45,7 @@ function displayComputerBoard() {
       const cell = computerBoard.querySelector(
         `[data-column='${coords[0]}'][data-row='${coords[1]}']`,
       );
-      cell.style.backgroundColor = 'red';
+      cell.style.backgroundColor = 'green';
     }
   }
 }
@@ -59,7 +59,7 @@ function displayPlayerBoard() {
       const cell = playerBoard.querySelector(
         `[data-column='${coords[0]}'][data-row='${coords[1]}']`,
       );
-      cell.style.backgroundColor = 'red';
+      cell.style.backgroundColor = 'green';
     }
   }
 }

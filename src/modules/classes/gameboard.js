@@ -83,10 +83,16 @@ export default class Gameboard {
   receiveAttack(x, y) {
     if (this.gameboard[x][y] == 0) {
       this.gameboard[x][y] = 1;
-      this.isShipHit(x, y);
-      if (this.shipsSunk == this.ships.length) this.gameOver = true;
-    } else {
+      if (this.isShipHit(x, y)) {
+        if (this.shipsSunk == this.ships.length) {
+          this.gameOver = true;
+          return 'game over';
+        }
+        return true;
+      }
       return null;
+    } else {
+      return false;
     }
   }
 
@@ -96,9 +102,10 @@ export default class Gameboard {
       if (this.contains([x, y], ship.coords)) {
         ship.ship.hit();
         if (ship.ship.isSunk()) this.shipsSunk++;
-        break;
+        return true;
       }
     }
+    return false;
   }
 
   contains(subArray, mainArray) {
