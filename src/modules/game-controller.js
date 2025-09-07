@@ -41,6 +41,18 @@ const GameController = () => {
           item.style.pointerEvents = 'auto';
         });
         message.textContent = 'Your Turn!';
+      } else if (results == 'game over') {
+        const cell = playerBoard.querySelector(
+          `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
+        );
+        cell.style.backgroundColor = 'blue';
+        playerBoardItems.forEach((item) => {
+          item.style.pointerEvents = 'none';
+        });
+        computerBoardItems.forEach((item) => {
+          item.style.pointerEvents = 'none';
+        });
+        message.textContent = 'You Lose: All ships are sunk';
       } else {
         const cell = playerBoard.querySelector(
           `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
@@ -80,6 +92,18 @@ const GameController = () => {
           item.style.pointerEvents = 'auto';
         });
         message.textContent = 'Computer"s Turn!';
+      } else if (results == 'game over') {
+        const cell = computerBoard.querySelector(
+          `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
+        );
+        cell.style.backgroundColor = 'blue';
+        computerBoardItems.forEach((item) => {
+          item.style.pointerEvents = 'none';
+        });
+        playerBoardItems.forEach((item) => {
+          item.style.pointerEvents = 'none';
+        });
+        message.textContent = 'You Win: All ships are sunk';
       } else {
         console.log(computer.game.gameboard);
         console.log(computer.game.ships);
@@ -109,6 +133,7 @@ const GameController = () => {
   function startGame() {
     computer.game.randomShip();
     displayComputerBoard();
+    displayPlayerBoard();
     if (shipsPlaced()) {
       const computerBoardItems = computerBoard.querySelectorAll('.board-item');
       computerBoardItems.forEach((item) => {

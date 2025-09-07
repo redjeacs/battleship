@@ -5,8 +5,6 @@ const UI = () => {
   function initiateUI() {
     createBoard();
     GameController();
-    displayComputerBoard();
-    displayPlayerBoard();
   }
 
   const main = document.querySelector('main');
@@ -38,20 +36,18 @@ const UI = () => {
 
 function displayComputerBoard() {
   const computerBoard = document.querySelector('#opponent-board');
-  for (let i in computer.game.ships) {
-    const ship = computer.game.ships[i];
-    for (let c in ship.coords) {
-      const coords = ship.coords[c];
-      const cell = computerBoard.querySelector(
-        `[data-column='${coords[0]}'][data-row='${coords[1]}']`,
-      );
-      cell.style.backgroundColor = 'green';
-    }
-  }
+  const computerBoardItems = computerBoard.querySelectorAll('.board-item');
+  computerBoardItems.forEach((item) => {
+    item.style.backgroundColor = 'white';
+  });
 }
 
 function displayPlayerBoard() {
   const playerBoard = document.querySelector('#player-board');
+  const playerBoardItems = playerBoard.querySelectorAll('.board-item');
+  playerBoardItems.forEach((item) => {
+    item.style.backgroundColor = 'white';
+  });
   for (let i in player.game.ships) {
     const ship = player.game.ships[i];
     for (let c in ship.coords) {

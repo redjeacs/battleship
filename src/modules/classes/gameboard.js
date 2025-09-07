@@ -22,6 +22,8 @@ export default class Gameboard {
   }
 
   randomShip() {
+    this.ships = [];
+
     const ships = [];
     const carrier = 5;
     const battleship = 4;
