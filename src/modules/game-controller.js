@@ -150,6 +150,8 @@ const GameController = () => {
       return true;
     else return false;
   }
+
+  startGame();
 };
 
 export { player, computer };

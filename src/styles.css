@@ -68,6 +68,50 @@ footer {
 
 /* UI */
 
+.ships-container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.ships-container > div {
+  height: 39.8px;
+  background-color: red;
+  background-position: auto;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+
+.carrier {
+  background-image: url(assets/carrier.jpg);
+
+  width: 199px;
+}
+
+.battleship {
+  background-image: url(assets/battleship.jpg);
+  width: 159.2px;
+}
+
+.destroyer,
+.submarine {
+  width: 119.4px;
+}
+
+.destroyer {
+  background-image: url(assets/destroyer.jpg);
+}
+
+.submarine {
+  background-image: url(assets/submarine.jpg);
+}
+
+.patrol {
+  background-image: url(assets/patrol.jpg);
+  width: 79.6px;
+}
+
 .battleship-board {
   width: clamp(300px, 400px, 600px);
   height: clamp(300px, 400px, 600px);
