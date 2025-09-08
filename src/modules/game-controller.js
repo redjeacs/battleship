@@ -11,7 +11,17 @@ const GameController = () => {
   const rotateBtn = document.querySelector('.rotate-btn');
   startBtn.addEventListener('click', () => startGame());
   rotateBtn.addEventListener('click', () => {
+    console.log(player.game.horizontal);
     player.game.rotateShip();
+    const shipsContainer = document.querySelector('.ships-container');
+    const ships = shipsContainer.querySelectorAll('div');
+    ships.forEach((ship) => {
+      const width = getComputedStyle(ship).getPropertyValue('width');
+      const height = getComputedStyle(ship).getPropertyValue('height');
+      console.log(width);
+      ship.style.width = height;
+      ship.style.height = width;
+    });
   });
 
   const playerBoard = document.querySelector('#player-board');
@@ -25,11 +35,9 @@ const GameController = () => {
         Number(item.dataset.column),
         Number(item.dataset.row),
       );
-      console.log(results);
       if (results == false) {
         message.textContent = 'invalid attack!';
       } else if (results == true) {
-        console.log(player.game.gameboard);
         const cell = playerBoard.querySelector(
           `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
         );
@@ -79,8 +87,6 @@ const GameController = () => {
       if (results == false) {
         message.textContent = 'invalid attack!';
       } else if (results == true) {
-        console.log(computer.game.gameboard);
-        console.log(computer.game.ships);
         const cell = computerBoard.querySelector(
           `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
         );
@@ -105,8 +111,6 @@ const GameController = () => {
         });
         message.textContent = 'You Win: All ships are sunk';
       } else {
-        console.log(computer.game.gameboard);
-        console.log(computer.game.ships);
         const cell = computerBoard.querySelector(
           `[data-column='${Number(item.dataset.column)}'][data-row='${Number(item.dataset.row)}']`,
         );
