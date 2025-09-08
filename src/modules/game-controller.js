@@ -11,17 +11,7 @@ const GameController = () => {
   const rotateBtn = document.querySelector('.rotate-btn');
   startBtn.addEventListener('click', () => startGame());
   rotateBtn.addEventListener('click', () => {
-    console.log(player.game.horizontal);
     player.game.rotateShip();
-    const shipsContainer = document.querySelector('.ships-container');
-    const ships = shipsContainer.querySelectorAll('div');
-    ships.forEach((ship) => {
-      const width = getComputedStyle(ship).getPropertyValue('width');
-      const height = getComputedStyle(ship).getPropertyValue('height');
-      console.log(width);
-      ship.style.width = height;
-      ship.style.height = width;
-    });
   });
 
   const playerBoard = document.querySelector('#player-board');
@@ -145,7 +135,6 @@ const GameController = () => {
 
   function dragOver(e) {
     e.preventDefault();
-    e.target.style.backgroundColor = 'green';
   }
 
   function dropShip(e) {
